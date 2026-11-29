@@ -20,6 +20,7 @@ import java.util.concurrent.TimeUnit;
 /**
  * 高德开放平台 Web 服务客户端：地理编码、天气预报、POI 文本搜索、POI 详情。
  * 未配置 API Key 或任一请求失败时安全返回空结果（Optional.empty / 空 List），由上层做节点级降级。
+ * 请求有连接和读取超时，但本客户端不自动重试；是否重试或降级由调用方决定。
  */
 @Component
 public class AmapClient {

@@ -17,6 +17,10 @@ import org.springframework.web.servlet.mvc.method.annotation.SseEmitter;
 
 import java.util.List;
 
+/**
+ * 行程生成的业务编排：加载可信旅游数据和城市知识，调用模型生成并解析行程，
+ * 再用真实 POI 校验补充；模型不可用或结果无效时交给降级模板处理。
+ */
 @Service
 public class TravelService {
 

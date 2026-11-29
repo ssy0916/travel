@@ -24,7 +24,8 @@ import java.util.concurrent.TimeUnit;
 import java.util.function.Consumer;
 
 /**
- * 大模型（兼容 OpenAI 协议）调用工具类
+ * 大模型（兼容 OpenAI 协议）调用工具类。
+ * 负责 HTTP 请求和响应解析，不负责 Agent 循环或工具调度；业务编排由 TravelService 处理。
  */
 public class LLMutils {
     private static final Logger log = LoggerFactory.getLogger(LLMutils.class);

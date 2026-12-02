@@ -2,6 +2,7 @@ package org.example.traveljavserver.vo;
 
 import lombok.Data;
 
+/** 统一 API 响应外壳，业务响应内容放在 data 字段中。 */
 @Data
 public class Result <T> {
     private Boolean success;

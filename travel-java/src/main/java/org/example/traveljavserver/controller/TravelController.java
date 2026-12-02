@@ -39,6 +39,7 @@ public class TravelController {
     @PostMapping("/recommend")
     public Result<ItineraryVO> recommend(@Valid @RequestBody TravelRequestDTO travelRequestDTO) {
         ItineraryVO itinerary = travelService.recommend(travelRequestDTO);
+        // 用统一响应外壳返回；结构化行程本身放在 data 字段。
         return Result.ok(itinerary);
     }
 

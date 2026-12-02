@@ -5,7 +5,8 @@ import lombok.Data;
 import java.util.List;
 
 /**
- * 旅游行程推荐响应 VO
+ * 旅游行程推荐响应 VO。
+ * 当前 /api/travel/recommend 接口实际返回 ItineraryVO；本类未被该接口使用。
  */
 @Data
 public class TravelRecommendVO {

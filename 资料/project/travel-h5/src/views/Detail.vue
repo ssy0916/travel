@@ -386,6 +386,7 @@ const loadItinerary = async () => {
       errorMsg.value = data.error || '行程生成失败，请稍后重试'
       return
     }
+    // 响应拦截器返回统一外壳中的 data，即后端的 ItineraryVO。
     itinerary.value = data
   } catch (e) {
     // 网络不可达 / 后端异常：兜底本地示例数据（mock 自带 degraded 标识，不会伪装实时数据）

@@ -2,6 +2,33 @@
 
 这是一个基于 Vue 3、Vite 和 Vant 的移动端旅游规划应用。前端通过 `/api` 调用同级目录以外的 Spring Boot 服务；开发时服务默认运行在 `3200` 端口。
 
+## 请求链路
+
+```mermaid
+flowchart TD
+    A[用户填写城市、天数、预算] --> B[Vue 页面调用 generateItinerary]
+    B --> C[POST /api/travel/recommend]
+    C --> D[TravelController 接收并校验请求]
+    D --> E[TravelService 编排行程生成]
+    E --> F[高德：地理编码、景点 POI、天气、住宿]
+    E --> G[城市知识库]
+    F --> H[候选 POI 和知识上下文进入提示词]
+    G --> H
+    H --> I[DeepSeek 生成结构化 JSON 行程]
+    I --> J{JSON 是否有效}
+    J -- 是 --> K[解析为 ItineraryVO]
+    J -- 否：重试后仍失败或模型不可用 --> L[生成降级模板]
+    K --> M[按高德 POI 匹配并回填可核验信息]
+    L --> M
+    M --> N[Result 外壳：code=200，data=ItineraryVO]
+    N --> O[前端读取 data 并渲染行程]
+
+    D -. POST /api/travel/chat .-> P[大模型流式对话]
+    P -. SSE chunk / done / error .-> Q[前端逐段显示回复]
+```
+
+高德提供可查询的地点和天气等数据，DeepSeek 负责组织行程内容；景点坐标、门票等信息由后端基于高德 POI 匹配补充。`transport` 是出行建议，不代表高德路线规划结果。开发环境中 Vite 将 `/api` 代理到 Spring Boot，生产环境需配置反向代理。
+
 ## 运行要求
 
 - Node.js：建议使用 22.12 或更新的 22.x 版本（也可使用 20.19 或更新的 20.x 版本）。

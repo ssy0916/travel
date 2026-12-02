@@ -113,6 +113,7 @@ public class TravelService {
      * 始终 HTTP 200，通过 degraded/sourceFlags 标识数据来源。
      */
     public ItineraryVO recommend(TravelRequestDTO dto) {
+        // 先收集可核验的地图数据和本地城市知识，作为行程规划的参考上下文。
         AmapTravelDataService.TravelData travelData = amapTravelDataService.load(dto.getCity());
         CityKnowledgeBase.Knowledge knowledge = cityKnowledgeBase.load(dto.getCity());
         if (!llmUtils.isConfigured()) {
@@ -123,7 +124,7 @@ public class TravelService {
             return fallback;
         }
 
-        // 第一次：JSON 模式生成
+        // 模型负责组织行程内容；要求 JSON 输出，便于解析成后端响应对象。
         ItineraryVO itinerary = parseItinerary(
                 llmUtils.chat(ITINERARY_SYSTEM_PROMPT,
                         buildItineraryUserPrompt(dto, false, travelData, knowledge), true));
@@ -147,7 +148,7 @@ public class TravelService {
             }
         }
 
-        // 服务端回填请求要素，防止模型漏字段；并标记数据来源
+        // 服务端回填请求字段，并在返回前用高德数据核验和补充 POI 专属信息。
         itinerary.setSuccess(true);
         itinerary.setError(null);
         itinerary.setCity(dto.getCity());

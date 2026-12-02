@@ -152,6 +152,7 @@
                     <span>{{ item.address }}</span>
                   </div>
                   <div v-if="item.tips" class="attr-meta">{{ item.tips }}</div>
+                  <!-- 未验证景点仍展示规划内容，但明确提示；是否有地图入口由验证坐标决定。 -->
                   <div v-if="item.poiVerification === 'unverified'" class="poi-status">
                     景点信息尚未通过高德 POI 校验
                   </div>
@@ -333,6 +334,7 @@ const cityMapUrl = computed(() => {
 })
 
 const mapUrl = (item) => {
+  // 未通过 POI 匹配的景点没有坐标，因此不生成高德地图链接。
   if (item.lng == null || item.lat == null) return ''
   return `https://uri.amap.com/marker?position=${item.lng},${item.lat}&name=${encodeURIComponent(item.name || '')}`
 }

@@ -62,6 +62,7 @@ public class AmapTravelDataService {
         String cityParam = location != null && !location.adcode().isBlank()
                 ? location.adcode() : city;
 
+        // 110000 是风景名胜类型；无结果或节点异常时按空候选处理，不影响其他数据节点。
         List<AmapClient.Poi> pois = safeCall(
                 () -> amapClient.searchPois(null, "110000", cityParam, ATTRACTION_LIMIT),
                 List.<AmapClient.Poi>of(), "景点POI");
@@ -272,6 +273,7 @@ public class AmapTravelDataService {
             attraction.setPoiVerification("unverified");
             return;
         }
+        // 仅去除首尾空格后精确比较，不做模糊匹配，避免误绑定到相似景点。
         List<ItineraryVO.Attraction> matched = candidates.stream()
                 .filter(c -> name.trim().equals(c.getName() == null ? "" : c.getName().trim()))
                 .toList();
@@ -295,6 +297,7 @@ public class AmapTravelDataService {
             T value = supplier.get();
             return value != null ? value : fallback;
         } catch (Exception e) {
+            // 隔离单个高德节点的异常，使用该节点的降级值继续处理其余数据。
             log.warn("高德[{}]节点调用异常，按降级处理：{}", node, e.getMessage());
             return fallback;
         }
